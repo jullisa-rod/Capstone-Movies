@@ -1,21 +1,14 @@
 package com.netflix;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Scanner;
-
-
 
 public class Menu {
     public static void ShowMenu() {
         Scanner scanner = new Scanner(System.in);
-
+        MovieList list = new MovieList();
+        list.loadFromCsv("movies,csv");
         boolean running = true;
 
-        System.out.println("Welcome to our App");
-
         while (running) {
-
             System.out.println("Choose an option:");
             System.out.println("1. Add a movie");
             System.out.println("2. Display all movies");
@@ -26,19 +19,32 @@ public class Menu {
 
 
             int choice = scanner.nextInt();
+            scanner.nextLine();         //consumes new line
+
             switch (choice) {
-                case 1 -> System.out.println("You chose to add a movie!");
-                case 2 -> System.out.println("Displaying your movies...");
-                case 3 -> System.out.println("Let's rate a movie!");
-                case 4 -> System.out.println("You have X movies.");
+                case 1 -> addMovie(list, scanner);
+                case 2 -> list.displayAll();
+                case 3 -> rateMovie(list, scanner);
+                case 4 -> list.showCount();
                 case 5 -> {
-                    System.out.println("Goodbye!");
+                    list.saveToCSV("movies.csv");
+                    System.out.println("Changes saved. Goodbye!");
                     running = false;
                 }
                 default -> System.out.println("Invalid choice, try again!");
             }
+        }
+    }
 
-
+    private static void addMovie(MovieList list, Scanner scanner) {
+        System.out.print("Enter movie title: ");
+        String title = scanner.nextLine();
+        System.out.println("Enter rating (0-5): ");
+        double rating = scanner.nextDouble();
+        list.updateRating(title, rating);
+        list.saveToCsv("movies.csv");
+    }
+}
 //            scanner.nextLine(); // clear ENTER
 //
 //            switch (choice) {
@@ -84,6 +90,6 @@ public class Menu {
 //                    System.out.println("Invalid choice. Try again.");
 //            }
 //        }
-        }
+
     }
-}
+
